@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMBED-LC: You're Not Alone | Support for Lung Cancer Patients</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+  background: linear-gradient(135deg, #f0f4f8 0%, #f8f9fa 100%);
+  padding: 0;
+  color: #333;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 40px 30px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,139,139,0.1);
+  border-top: 5px solid #008B8B;
+}
+
+.header h1 {
+  font-size: 36px;
+  font-weight: 700;
+  color: #008B8B;
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+
+.header .tagline {
+  font-size: 18px;
+  color: #666;
+  margin: 16px auto;
+  max-width: 700px;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.lang-toggle {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.lang-btn {
+  padding: 11px 24px;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  color: #666;
+}
+
+.lang-btn.active {
+  background: #008B8B;
+  color: white;
+  border-color: #008B8B;
+}
+
+.lang-btn:hover {
+  border-color: #008B8B;
+}
+
+.greeting {
+  text-align: center;
+  padding: 32px;
+  background: linear-gradient(135deg, #E1F5EE 0%, #F0FBF9 100%);
+  border-left: 5px solid #008B8B;
+  border-radius: 12px;
+  margin-bottom: 40px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #085041;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-stat {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.stat-box {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  text-align: center;
+  border-left: 5px solid #FF7F50;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.stat-number {
+  font-size: 32px;
+  font-weight: 700;
+  color: #008B8B;
+  margin-bottom: 10px;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+  margin-bottom: 50px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 28px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid #f0f0f0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.card:hover {
+  border-color: #FF7F50;
+  box-shadow: 0 8px 20px rgba(255,127,80,0.18);
+  transform: translateY(-6px);
+}
+
+.card.active {
+  border-color: #008B8B;
+  background: #f8fbff;
+}
+
+.card-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.card-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #008B8B;
+  margin-bottom: 6px;
+}
+
+.card-subtitle {
+  font-size: 13px;
+  color: #888;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.card-toggle {
+  font-size: 12px;
+  color: #FF7F50;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.card-content {
+  display: none;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid #f0f0f0;
+}
+
+.card.active .card-content {
+  display: block;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-question {
+  margin-bottom: 18px;
+  color: #666;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.resource-item {
+  margin-bottom: 14px;
+  padding: 14px;
+  background: #f8f9fa;
+  border-left: 4px solid #FF7F50;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.resource-label {
+  font-weight: 700;
+  color: #333;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.resource-phone {
+  color: #008B8B;
+  font-weight: 700;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qr-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #e8e8e8;
+}
+
+.qr-code {
+  width: 140px;
+  height: 140px;
+  background: white;
+  border: 3px solid #008B8B;
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #999;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.qr-text {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+.footer {
+  background: white;
+  padding: 40px 32px;
+  border-radius: 12px;
+  margin-top: 50px;
+  border-top: 4px solid #DAA520;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.footer h2 {
+  font-size: 20px;
+  color: #008B8B;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.footer p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 10px;
+}
+
+.privacy-box {
+  background: #f8fbff;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #008B8B;
+  margin: 20px 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #333;
+}
+
+.contact-info {
+  margin-top: 28px;
+  padding-top: 28px;
+  border-top: 1px solid #e8e8e8;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.contact-item {
+  font-size: 13px;
+}
+
+.contact-item strong {
+  color: #008B8B;
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.contact-item a {
+  color: #FF7F50;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+.footer-credit {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #e8e8e8;
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+}
+
+.emergency-banner {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.emergency-banner strong {
+  font-size: 18px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.print-btn {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.print-btn button {
+  background: #008B8B;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.print-btn button:hover {
+  background: #006b6b;
+  transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 28px;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer {
+    padding: 28px 20px;
+  }
+  
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+  }
+  .container {
+    max-width: 100%;
+  }
+  .print-btn {
+    display: none;
+  }
+  .card.active {
+    page-break-inside: avoid;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1 id="title">What Matters Today?</h1>
+    <p class="tagline" id="tagline">"Asking for help is a sign of strength, not weakness."</p>
+    
+    <div class="lang-toggle">
+      <button class="lang-btn active" onclick="setLanguage('en')">English</button>
+      <button class="lang-btn" onclick="setLanguage('es')">Español</button>
+    </div>
+  </div>
+
+  <div class="emergency-banner">
+    <strong id="emergency-title">In Crisis?</strong>
+    <span id="emergency-text">Call 988 (24/7, Free, Confidential)</span>
+  </div>
+
+  <div class="greeting" id="greeting">
+    <span id="greeting-text">
+      35.7% of lung cancer patients feel isolated or struggle with social needs. 
+      If you're one of them, you deserve support. This guide can help you find it.
+    </span>
+  </div>
+
+  <div class="hero-stat">
+    <div class="stat-box">
+      <div class="stat-number">40.5%</div>
+      <div class="stat-label" id="stat1">Have one or more social need</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">61.8%</div>
+      <div class="stat-label" id="stat2">With needs didn't ask for help</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">29.8%</div>
+      <div class="stat-label" id="stat3">Requested help when asked</div>
+    </div>
+  </div>
+
+  <div class="print-btn">
+    <button onclick="window.print()">🖨️ Print This Guide</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="footer">
+    <h2 id="footer-title">Your Privacy & Safety Matter</h2>
+    
+    <div class="privacy-box">
+      <strong id="privacy-header">Confidentiality Guaranteed:</strong>
+      <div id="privacy-list">
+        ✓ All conversations are confidential<br>
+        ✓ No judgment. No shame.<br>
+        ✓ Your insurance won't be affected<br>
+        ✓ You control what you share<br>
+        ✓ Ask for an interpreter anytime
+      </div>
+    </div>
+
+    <p id="privacy-text" style="margin-top: 20px;">
+      Telling your doctor or nurse about these needs is brave and important. 
+      They want to help you succeed with your treatment and recovery.
+    </p>
+    
+    <div class="contact-info">
+      <div class="contact-item">
+        <strong id="contact-label-1">📞 General Support</strong>
+        <a href="tel:211">Dial 211</a> (24/7, MA)<br>
+        or <a href="https://www.mass.gov/info-details/mass211-helpline" target="_blank">Mass211.org</a>
+      </div>
+      <div class="contact-item">
+        <strong id="contact-label-2">💊 Health Info</strong>
+        <a href="tel:6176261061">617-726-1061</a><br>
+        (Brigham & Women's Cancer Support)
+      </div>
+      <div class="contact-item">
+        <strong id="contact-label-3">🆘 In Crisis</strong>
+        <a href="tel:988">Call 988</a><br>
+        (24/7, Free, Confidential)
+      </div>
+    </div>
+    
+    <div class="footer-credit">
+      <strong>Center for Surgery & Public Health</strong><br>
+      Brigham and Women's Hospital | Harvard Medical School<br>
+      EMBED-LC: Co-Designed for Lung Cancer Patients & Caregivers<br>
+      <em>Based on research findings: 40.5% of patients have unmet social needs. 61.8% don't ask for help despite wanting support.</em>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const data = {
+  en: {
+    title: "What Matters Today?",
+    tagline: '"Asking for help is a sign of strength, not weakness."',
+    greeting: "35.7% of lung cancer patients feel isolated or struggle with social needs. If you're one of them, you deserve support. This guide can help you find it.",
+    stat1: "Have one or more social need",
+    stat2: "With needs didn't ask for help",
+    stat3: "Requested help when asked",
+    emergency_title: "In Crisis?",
+    emergency_text: "Call 988 (24/7, Free, Confidential)",
+    footer_title: "Your Privacy & Safety Matter",
+    privacy_header: "Confidentiality Guaranteed:",
+    privacy_list: "✓ All conversations are confidential\n✓ No judgment. No shame.\n✓ Your insurance won't be affected\n✓ You control what you share\n✓ Ask for an interpreter anytime",
+    privacy_text: "Telling your doctor or nurse about these needs is brave and important. They want to help you succeed with your treatment and recovery.",
+    contact_label_1: "📞 General Support",
+    contact_label_2: "💊 Health Info",
+    contact_label_3: "🆘 In Crisis",
+    
+    needs: [
+      {
+        icon: "🏠",
+        title: "Housing Support",
+        subtitle: "Keeping a safe, stable home",
+        question: "Worried about rent, mortgage, or eviction?",
+        resources: [
+          { name: "Boston Housing Authority", phone: "617-573-1100" },
+          { name: "Boston Office of Housing Stability", phone: "617-635-4200" },
+          { name: "Emergency Shelter (DHCD)", phone: "1-866-584-0653" }
+        ]
+      },
+      {
+        icon: "🍎",
+        title: "Food & Nutrition",
+        subtitle: "Having enough to eat",
+        question: "Don't know how to feed your family?",
+        resources: [
+          { name: "Project Bread FoodSource", phone: "1-800-645-8333 (180 languages)" },
+          { name: "SNAP Assistance", phone: "877-382-2363" },
+          { name: "Greater Boston Food Bank", phone: "Visit gbfb.org" }
+        ]
+      },
+      {
+        icon: "🚍",
+        title: "Transportation",
+        subtitle: "Getting to appointments",
+        question: "Can't get to your doctor's appointments?",
+        resources: [
+          { name: "MBTA Reduced Fare", phone: "617-222-5218" },
+          { name: "Medical Transportation", phone: "Dial 211 for local options" },
+          { name: "Volunteer Rides", phone: "Ask your social worker" }
+        ]
+      },
+      {
+        icon: "💰",
+        title: "Financial Help",
+        subtitle: "Paying bills and making ends meet",
+        question: "Struggling to pay bills?",
+        resources: [
+          { name: "LIHEAP (Energy Assistance)", phone: "1-866-584-0653" },
+          { name: "DTA Economic Assistance", phone: "877-382-2363" },
+          { name: "Financial Counseling", phone: "Ask your care team for referral" }
+        ]
+      },
+      {
+        icon: "💊",
+        title: "Healthcare Access",
+        subtitle: "Getting care when you need it",
+        question: "Don't understand your insurance?",
+        resources: [
+          { name: "Patient Navigator (ask your nurse)", phone: "At your clinic visit" },
+          { name: "Brigham & Women's Support", phone: "617-726-1061" },
+          { name: "Mass211 Health Services", phone: "Dial 211" }
+        ]
+      },
+      {
+        icon: "🧠",
+        title: "Mental Health",
+        subtitle: "Emotional support and counseling",
+        question: "Feeling worried, anxious, or alone?",
+        resources: [
+          { name: "Crisis Line (24/7)", phone: "988" },
+          { name: "BMC Cancer Support Groups", phone: "617-638-7540 / CancerSupport@bmc.org" },
+          { name: "Oncology Counseling (Mass General)", phone: "617-726-1061" }
+        ]
+      },
+      {
+        icon: "💼",
+        title: "Work & Employment",
+        subtitle: "Keeping your job during treatment",
+        question: "Having trouble with work?",
+        resources: [
+          { name: "ABCD Job Training Program", phone: "Dial 211" },
+          { name: "Unemployment Benefits", phone: "mass.gov/unemployment" },
+          { name: "Career Counseling", phone: "Ask your social worker" }
+        ]
+      },
+      {
+        icon: "🌍",
+        title: "Language Services",
+        subtitle: "Interpretation & translation",
+        question: "Need help understanding your doctor?",
+        resources: [
+          { name: "Free Hospital Interpretation", phone: "Ask at your visit" },
+          { name: "Project Bread Translator", phone: "1-800-645-8333 (180 languages)" },
+          { name: "Community Interpreter", phone: "Dial 211" }
+        ]
+      },
+      {
+        icon: "⚖️",
+        title: "Legal Help",
+        subtitle: "Immigration & legal issues",
+        question: "Need legal assistance?",
+        resources: [
+          { name: "Greater Boston Legal Services", phone: "Visit gbls.org" },
+          { name: "Immigration Support", phone: "Dial 211" },
+          { name: "Legal Aid", phone: "mass.gov/legal-assistance" }
+        ]
+      },
+      {
+        icon: "👨‍👩‍👧",
+        title: "Family Support",
+        subtitle: "Help caring for loved ones",
+        question: "Struggling with caregiving?",
+        resources: [
+          { name: "Caregiver Support Groups", phone: "617-638-7540" },
+          { name: "Family Counseling Services", phone: "Dial 211" },
+          { name: "Respite Care", phone: "Ask your care team" }
+        ]
+      },
+      {
+        icon: "🤝",
+        title: "Social Connection",
+        subtitle: "Building community and belonging",
+        question: "Feeling lonely or isolated?",
+        resources: [
+          { name: "Lung Cancer Support Groups", phone: "617-726-1900" },
+          { name: "Community Programs", phone: "Dial 211" },
+          { name: "Peer Mentoring", phone: "Ask at BMC Cancer Center" }
+        ]
+      }
+    ]
+  },
+  es: {
+    title: "¿Qué es importante hoy?",
+    tagline: '"Pedir ayuda es un signo de fortaleza, no de debilidad."',
+    greeting: "El 35.7% de los pacientes con cáncer de pulmón se sienten aislados o tienen dificultades con necesidades sociales. Si eres uno de ellos, te mereces apoyo. Esta guía puede ayudarte a encontrarlo.",
+    stat1: "Tienen una o más necesidades sociales",
+    stat2: "Con necesidades no pidieron ayuda",
+    stat3: "Pidieron ayuda cuando se les preguntó",
+    emergency_title: "¿En Crisis?",
+    emergency_text: "Llama al 988 (24/7, Gratis, Confidencial)",
+    footer_title: "Tu Privacidad y Seguridad Son Importantes",
+    privacy_header: "Confidencialidad Garantizada:",
+    privacy_list: "✓ Todas las conversaciones son confidenciales\n✓ Sin juzgar. Sin vergüenza.\n✓ Tu seguro no será afectado\n✓ Tú controlas lo que compartes\n✓ Pide intérprete en cualquier momento",
+    privacy_text: "Decirle a tu doctor o enfermera sobre estas necesidades es valiente e importante. Ellos quieren ayudarte a tener éxito en tu tratamiento y recuperación.",
+    contact_label_1: "📞 Apoyo General",
+    contact_label_2: "💊 Información de Salud",
+    contact_label_3: "🆘 En Crisis",
+    
+    needs: [
+      {
+        icon: "🏠",
+        title: "Apoyo de Vivienda",
+        subtitle: "Mantener un hogar seguro y estable",
+        question: "¿Preocupado por el alquiler o desalojo?",
+        resources: [
+          { name: "Autoridad de Vivienda de Boston", phone: "617-573-1100" },
+          { name: "Oficina de Estabilidad de Vivienda de Boston", phone: "617-635-4200" },
+          { name: "Refugio de Emergencia (DHCD)", phone: "1-866-584-0653" }
+        ]
+      },
+      {
+        icon: "🍎",
+        title: "Comida y Nutrición",
+        subtitle: "Tener suficiente para comer",
+        question: "¿No sabes cómo alimentar a tu familia?",
+        resources: [
+          { name: "Project Bread FoodSource", phone: "1-800-645-8333 (180 idiomas)" },
+          { name: "Asistencia SNAP", phone: "877-382-2363" },
+          { name: "Banco de Alimentos del Gran Boston", phone: "Visita gbfb.org" }
+        ]
+      },
+      {
+        icon: "🚍",
+        title: "Transporte",
+        subtitle: "Llegar a las citas médicas",
+        question: "¿No puedes llegar a tus citas?",
+        resources: [
+          { name: "MBTA Tarifa Reducida", phone: "617-222-5218" },
+          { name: "Transporte Médico", phone: "Marca 211 para opciones locales" },
+          { name: "Viajes Voluntarios", phone: "Pregunta a tu trabajador social" }
+        ]
+      },
+      {
+        icon: "💰",
+        title: "Ayuda Financiera",
+        subtitle: "Pagar cuentas y llegar a fin de mes",
+        question: "¿Tienes dificultad para pagar cuentas?",
+        resources: [
+          { name: "LIHEAP (Asistencia de Energía)", phone: "1-866-584-0653" },
+          { name: "Asistencia Económica DTA", phone: "877-382-2363" },
+          { name: "Asesoramiento Financiero", phone: "Pregunta a tu equipo de salud" }
+        ]
+      },
+      {
+        icon: "💊",
+        title: "Acceso a la Salud",
+        subtitle: "Obtener atención cuando la necesitas",
+        question: "¿No entiendes tu seguro?",
+        resources: [
+          { name: "Navegador de Pacientes (pregunta a enfermera)", phone: "En tu cita clínica" },
+          { name: "Apoyo de Brigham & Women's", phone: "617-726-1061" },
+          { name: "Servicios de Salud Mass211", phone: "Marca 211" }
+        ]
+      },
+      {
+        icon: "🧠",
+        title: "Salud Mental",
+        subtitle: "Apoyo emocional y consejería",
+        question: "¿Te sientes preocupado, ansioso o solo?",
+        resources: [
+          { name: "Línea de Crisis (24/7)", phone: "988" },
+          { name: "Grupos de Apoyo BMC", phone: "617-638-7540 / CancerSupport@bmc.org" },
+          { name: "Consejería de Oncología", phone: "617-726-1061" }
+        ]
+      },
+      {
+        icon: "💼",
+        title: "Trabajo y Empleo",
+        subtitle: "Mantener tu trabajo durante tratamiento",
+        question: "¿Tienes problemas con tu trabajo?",
+        resources: [
+          { name: "Programa ABCD de Entrenamiento", phone: "Marca 211" },
+          { name: "Beneficios de Desempleo", phone: "mass.gov/unemployment" },
+          { name: "Asesoramiento de Carrera", phone: "Pregunta a trabajador social" }
+        ]
+      },
+      {
+        icon: "🌍",
+        title: "Servicios de Idioma",
+        subtitle: "Interpretación y traducción",
+        question: "¿Necesitas ayuda para entender a tu doctor?",
+        resources: [
+          { name: "Interpretación Gratis del Hospital", phone: "Pregunta en tu cita" },
+          { name: "Traductor Project Bread", phone: "1-800-645-8333 (180 idiomas)" },
+          { name: "Intérprete Comunitario", phone: "Marca 211" }
+        ]
+      },
+      {
+        icon: "⚖️",
+        title: "Ayuda Legal",
+        subtitle: "Inmigración y asuntos legales",
+        question: "¿Necesitas asistencia legal?",
+        resources: [
+          { name: "Servicios Legales del Gran Boston", phone: "Visita gbls.org" },
+          { name: "Apoyo de Inmigración", phone: "Marca 211" },
+          { name: "Asistencia Legal", phone: "mass.gov/legal-assistance" }
+        ]
+      },
+      {
+        icon: "👨‍👩‍👧",
+        title: "Apoyo Familiar",
+        subtitle: "Ayuda para cuidar a seres queridos",
+        question: "¿Tienes dificultad con el cuidado?",
+        resources: [
+          { name: "Grupos de Apoyo para Cuidadores", phone: "617-638-7540" },
+          { name: "Servicios de Consejería Familiar", phone: "Marca 211" },
+          { name: "Cuidado de Relevo", phone: "Pregunta a tu equipo de salud" }
+        ]
+      },
+      {
+        icon: "🤝",
+        title: "Conexión Social",
+        subtitle: "Construir comunidad y pertenencia",
+        question: "¿Te sientes solo o aislado?",
+        resources: [
+          { name: "Grupos de Apoyo de Cáncer de Pulmón", phone: "617-726-1900" },
+          { name: "Programas Comunitarios", phone: "Marca 211" },
+          { name: "Mentoreo entre Pares", phone: "Pregunta en Centro de Cáncer BMC" }
+        ]
+      }
+    ]
+  }
+};
+
+let currentLang = 'en';
+
+function setLanguage(lang) {
+  currentLang = lang;
+  
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  event.target.classList.add('active');
+  
+  updateUI();
+}
+
+function updateUI() {
+  const strings = data[currentLang];
+  document.getElementById('title').textContent = strings.title;
+  document.getElementById('tagline').textContent = strings.tagline;
+  document.getElementById('greeting-text').textContent = strings.greeting;
+  document.getElementById('stat1').textContent = strings.stat1;
+  document.getElementById('stat2').textContent = strings.stat2;
+  document.getElementById('stat3').textContent = strings.stat3;
+  document.getElementById('emergency-title').textContent = strings.emergency_title;
+  document.getElementById('emergency-text').textContent = strings.emergency_text;
+  document.getElementById('footer-title').textContent = strings.footer_title;
+  document.getElementById('privacy-header').textContent = strings.privacy_header;
+  document.getElementById('privacy-list').textContent = strings.privacy_list;
+  document.getElementById('privacy-text').textContent = strings.privacy_text;
+  document.getElementById('contact-label-1').textContent = strings.contact_label_1;
+  document.getElementById('contact-label-2').textContent = strings.contact_label_2;
+  document.getElementById('contact-label-3').textContent = strings.contact_label_3;
+  
+  renderGrid();
+}
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  
+  const needs = data[currentLang].needs;
+  
+  needs.forEach((need, index) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => toggleCard(card);
+    
+    let resourcesHTML = '';
+    need.resources.forEach(res => {
+      resourcesHTML += `
+        <div class="resource-item">
+          <span class="resource-label">${res.name}</span>
+          <div class="resource-phone">☎️ ${res.phone}</div>
+        </div>
+      `;
+    });
+    
+    card.innerHTML = `
+      <div class="card-icon">${need.icon}</div>
+      <div class="card-title">${need.title}</div>
+      <div class="card-subtitle">${need.subtitle}</div>
+      <div class="card-toggle">→ ${currentLang === 'en' ? 'See resources' : 'Ver recursos'}</div>
+      
+      <div class="card-content">
+        <div class="card-question">${need.question}</div>
+        
+        ${resourcesHTML}
+        
+        <div class="qr-section">
+          <div class="qr-code">${currentLang === 'en' ? 'QR Code' : 'Código QR'}<br>📱${need.title.toUpperCase()}</div>
+          <div class="qr-text">${currentLang === 'en' ? 'Save these numbers in your phone' : 'Guarda estos números en tu teléfono'}</div>
+        </div>
+      </div>
+    `;
+    
+    grid.appendChild(card);
+  });
+}
+
+function toggleCard(card) {
+  document.querySelectorAll('.card').forEach(c => {
+    if (c !== card) c.classList.remove('active');
+  });
+  card.classList.toggle('active');
+}
+
+updateUI();
+</script>
+
+</body>
+</html>
